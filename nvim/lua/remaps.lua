@@ -86,7 +86,7 @@ local harpoon = require('harpoon')
 
 harpoon:setup()
 
-set('n', '<leader>ex', '<cmd>ex<CR>', {desc = "Open [ex]plorer"})
+set('n', '<leader>ex', '<cmd>Ex<CR>', {desc = "Open [ex]plorer"})
 
 set('n', '<leader>a', function ()
     harpoon:list():add()
