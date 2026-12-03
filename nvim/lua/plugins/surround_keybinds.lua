@@ -1,4 +1,4 @@
 return {
-    "nvim-mini/mini-surround",
+    "nvim-mini/mini.surround",
     opts = {}
 }
