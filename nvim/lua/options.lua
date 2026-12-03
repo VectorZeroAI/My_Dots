@@ -31,7 +31,7 @@ vim.api.nvim_create_autocmd("CursorHold", {
 })
 
 -- expolerer options
-vim.g.newtrw_banner = 0
+vim.g.netrw_banner = 0
 
 -- Enabl Tree-sitter folding
 vim.opt.foldmethod = "expr"
