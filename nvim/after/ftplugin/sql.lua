@@ -1,0 +1,16 @@
+-- oracle sql by default.
+-- Make postgres sql
+
+vim.lsp.sqls = {
+    config = {
+        settings = {
+            connections = {
+                -- {
+                --     alias = "postgresql",
+                --     driver = "postgresql",
+                --     dataSourceName = "host=127.0.0.1 db_name=''" 
+                -- } TODO : Add a way for per project def of these connections
+            }
+        }
+    }
+}

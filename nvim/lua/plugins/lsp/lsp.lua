@@ -3,17 +3,6 @@ return {
     {
         "neovim/nvim-lspconfig",
         config = function()
-            -- SQL
-            vim.lsp.config.sqls = {
-                settings = {
-                    sqls = {
-                        connections = {
-                            -- TODO: Add here connections for when working with it
-                        },
-                    },
-                },
-            }
-
             -- Lua
             vim.lsp.config.lua_ls = {
                 settings = {
@@ -60,6 +49,16 @@ return {
                         exportPdf = "onSave",
                     }
                 }
+            }
+
+            vim.lsp.config.basedpyright = {
+                config = {
+                    settings = {
+                        basedpyright = {
+                            analysis = { useLibraryCodeForTypes = false },
+                        },
+                    },
+                },
             }
 
             -- Enable all servers
