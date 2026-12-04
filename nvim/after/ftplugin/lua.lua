@@ -3,4 +3,6 @@ EnableCompletionSymbolPerFiletype["lua"] = {
     [":"] = true
 }
 
-vim.local_opt.makeprg = "so %"
+vim.opt_local.makeprg = "so %"
+
+vim.lsp.inlay_hint.enable(false)
