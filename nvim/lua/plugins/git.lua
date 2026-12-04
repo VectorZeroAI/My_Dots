@@ -4,7 +4,7 @@ return {
     -- Git gutter signs + hunk operations
     {
         "lewis6991/gitsigns.nvim",
-        event = { "BufReadPre", "BufNewFile" },
+        event = { "BufReadPre" },
         opts = {
             current_line_blame = true, -- optional but nice
         },

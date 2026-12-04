@@ -23,17 +23,10 @@ local config = {
 
         ["<CR>"] = { "accept", "fallback" },
 
-        ["."] = {
-            accept_and_add_str("."),
-            "fallback"
-        },
+        ["."] = { accept_and_add_str("."), "fallback" },
 
-        ["::"] = {
-            accept_and_add_str("::"),
-            "fallback"
-        },
+        ["::"] = { accept_and_add_str("::"), "fallback" },
 
-        -- snippet navigation
         ["<Tab>"] = {
             "snippet_forward",
             "select_next",
@@ -59,17 +52,17 @@ local config = {
             "path",
             "spell"
         },
-    },
-    providers = {
-        spell = {
-            name = "Spell",
-            module = "blink-cmp-spell",
-        },
-        snippets = {
-            opts = {
-                max_entries = 5 -- TODO: Tweak
+        providers = {
+            spell = {
+                name = "Spell",
+                module = "blink-cmp-spell",
+            },
+            snippets = {
+                opts = {
+                    max_entries = 5 -- TODO: Tweak
+                }
             }
-        }
+        },
     },
 
     signature = { enabled = true },
@@ -84,5 +77,5 @@ return {
         "ribru17/blink-cmp-spell"
     },
     opts = config,
-    opts_extend = { "sources.default" },
+    opts_extend = { "sources.default", "sources.providers" },
 }
