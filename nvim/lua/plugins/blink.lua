@@ -56,10 +56,12 @@ local config = {
             spell = {
                 name = "Spell",
                 module = "blink-cmp-spell",
+                score_offset = -10
             },
             snippets = {
                 opts = {
-                    max_entries = 5 -- TODO: Tweak
+                    max_entries = 5, -- TODO: Tweak
+                    score_offset = -5
                 }
             }
         },
