@@ -17,3 +17,4 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 vim.local_opt.makeprg = "python3 %"
+vim.local_opt.colorcolumn = "80"
