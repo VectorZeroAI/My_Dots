@@ -1,3 +1,4 @@
 -- globals that I define
 --
-EnableDotAccept = {}
+
+EnableCompletionSymbolPerFiletype = {}

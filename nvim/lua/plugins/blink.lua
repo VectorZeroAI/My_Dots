@@ -4,11 +4,15 @@ local accept_and_add_str = function (str)
             return false
         end
 
-        return cmp.accept({
-            callback = function ()
-                vim.api.nvim_feedkeys(str, "n", false)
-            end
-        })
+        if EnableCompletionSymbolPerFiletype[vim.bo.filetype][str] == true then
+            return cmp.accept({
+                callback = function ()
+                    vim.api.nvim_feedkeys(str, "n", false)
+                end
+            })
+        else
+            return "fallback"
+        end
     end
 end
 
@@ -19,12 +23,23 @@ local config = {
 
         ["<CR>"] = { "accept", "fallback" },
 
+        ["."] = {
+            accept_and_add_str("."),
+            "fallback"
+        },
+
+        ["::"] = {
+            accept_and_add_str("::"),
+            "fallback"
+        },
+
         -- snippet navigation
         ["<Tab>"] = {
             "snippet_forward",
             "select_next",
             "fallback",
         },
+
         ["<S-Tab>"] = {
             "snippet_backward",
             "select_prev",
@@ -59,19 +74,6 @@ local config = {
 
     signature = { enabled = true },
 }
-if EnableDotAccept[vim.bo.filetype] then
-    config.keymap["."] = {
-        accept_and_add_str("."),
-        "fallback"
-    }
-end
-
-if EnableDoubleColonAccept[vim.bo.filetype] then -- This is a genius idea!
-    config.keymap["::"] = {
-        accept_and_add_str("::"),
-        "fallback"
-    }
-end
 
 return {
     "saghen/blink.cmp",
