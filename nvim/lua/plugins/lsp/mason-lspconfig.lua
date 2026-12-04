@@ -5,7 +5,6 @@ return {
             "basedpyright",
             "jsonls",
             "gopls",
-            "ocamllsp",
             "html",
             "lua_ls",
             "ruff"
