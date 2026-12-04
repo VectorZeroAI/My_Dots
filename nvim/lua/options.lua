@@ -44,3 +44,5 @@ vim.opt.foldenable = true
 vim.lsp.inlay_hint.enable(true)
 
 vim.opt.colorcolumn = "100"
+
+vim.opt.virtualedit = "all"
