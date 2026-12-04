@@ -1,0 +1,4 @@
+EnableCompletionSymbolPerFiletype["lua"] = {
+    ["."] = true,
+    [":"] = true
+}

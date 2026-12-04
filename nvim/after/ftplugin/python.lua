@@ -1,7 +1,8 @@
 -- python config
 
-EnableDotAccept["python"] = true
-
+EnableCompletionSymbolPerFiletype["python"] = {
+    ["."] = true, -- my own per filetype completion setup
+} 
 -- Python auto format
 vim.api.nvim_create_autocmd("BufWritePre", {
     callback = function (args)

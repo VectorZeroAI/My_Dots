@@ -1,7 +1,4 @@
 -- a centralised way to keep all the remaps in place
---
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ' '
 
 local set = vim.keymap.set
 

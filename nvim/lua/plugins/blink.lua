@@ -27,6 +27,8 @@ local config = {
 
         ["::"] = { accept_and_add_str("::"), "fallback" },
 
+        [":"] = { accept_and_add_str(":"), "fallback" },
+
         ["<Tab>"] = {
             "snippet_forward",
             "select_next",
@@ -61,7 +63,7 @@ local config = {
             snippets = {
                 score_offset = -1,
                 opts = {
-                    max_entries = 5, -- TODO: Tweak
+                    max_entries = 3, -- TODO: Tweak
                 },
             }
         },
