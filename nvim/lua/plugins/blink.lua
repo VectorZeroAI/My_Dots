@@ -53,7 +53,7 @@ local config = {
         default = { "lsp", "snippets", "path", "spell" },
         providers = {
             spell = {
-                score_offset = -10,
+                score_offset = -20,
                 name = "Spell",
                 module = "blink-cmp-spell",
                 opts = {
@@ -65,6 +65,18 @@ local config = {
                 opts = {
                     max_entries = 3, -- TODO: Tweak
                 },
+            },
+            path = {
+                score_offset = -2,
+                opts = {
+                    max_entries = 3
+                }
+            },
+            lsp = {
+                 score_offset = 0,
+                 opts = {
+                     max_entries = nil
+                 }
             }
         },
     },
