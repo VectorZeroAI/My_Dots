@@ -54,15 +54,15 @@ local config = {
         },
         providers = {
             spell = {
+                score_offset = -10,
                 name = "Spell",
                 module = "blink-cmp-spell",
-                score_offset = -10
             },
             snippets = {
+                score_offset = -1,
                 opts = {
                     max_entries = 5, -- TODO: Tweak
-                    score_offset = -5
-                }
+                },
             }
         },
     },
@@ -76,7 +76,8 @@ return {
     dependencies = {
         "L3MON4D3/LuaSnip",
         "rafamadriz/friendly-snippets",
-        "ribru17/blink-cmp-spell"
+        "ribru17/blink-cmp-spell",
+        'saghen/blink.lib',
     },
     opts = config,
     opts_extend = { "sources.default", "sources.providers" },
