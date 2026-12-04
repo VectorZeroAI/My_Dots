@@ -17,6 +17,7 @@ set("n", "<leader>cc", ":cclose<CR>", {desc="[c]quickfix [c]lose command"})
 
 set("n", "n", "nzz", {desc="[n]ext and center"})
 set("n", "N", "Nzz", {desc="[N]ext invert and center"})
+set("n", "<leader>r", "<cmd>make<CR>", {desc="[r]un file"})
 
 ------- Undotree -------------
 

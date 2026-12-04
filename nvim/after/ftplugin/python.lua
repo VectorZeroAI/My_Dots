@@ -15,3 +15,5 @@ vim.api.nvim_create_autocmd("BufWritePre", {
         })
     end
 })
+
+vim.local_opt.makeprg = "python3 %"
