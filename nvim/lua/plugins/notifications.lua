@@ -4,8 +4,8 @@ return {
     opts = {
         window = {
             config = function()
-                local width = 50
-                local height = 4
+                local width = 60
+                local height = 2
 
                 return {
                     anchor = "SW",
