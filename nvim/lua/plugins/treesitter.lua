@@ -4,7 +4,17 @@ return {
     build = ":TSUpdate",
     lazy = false,
     opts = {
-        ensure_installed = { "python", "lua", "json", "sql", "markdown", "go" },
+        ensure_installed = {
+            "python",
+            "lua",
+            "json",
+            "sql",
+            "markdown",
+            "go",
+            "typst",
+            "ocaml",
+            "latex"
+        },
         auto_install = true,
     }
 }

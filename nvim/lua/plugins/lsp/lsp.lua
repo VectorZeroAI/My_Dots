@@ -2,6 +2,15 @@
 return {
     {
         "neovim/nvim-lspconfig",
+        dependencies = {
+            {
+                "b0o/SchemaStore.nvim",
+                ft = { "toml", "json", "yaml" },
+                config = function ()
+                    -- Nothing needs doing
+                end
+            },
+        },
         config = function()
             -- Lua
             vim.lsp.config.lua_ls = {
@@ -11,7 +20,7 @@ return {
                         diagnostics = { globals = { "vim", "hl" } },
                         workspace = {
                             library = vim.api.nvim_get_runtime_file("", true),
-                            checkThirdParty = false, -- TODO: Figure out if its even required anymore
+                            checkThirdParty = false
                         },
                         telemetry = { enable = false },
                     },
@@ -44,7 +53,7 @@ return {
                         formatterMode = "typstyle",
                         formatterProseWrap = "sentence",
                         formatterPrintWidth = 80,
-                        formatterIndentSize = 4,
+                        formatterIndentSize = 4, -- TODO: Figure out what is wrong and fix the formatter thingy
                         semanticTokens = "enable",
                         exportPdf = "onSave",
                     }
@@ -55,7 +64,20 @@ return {
                 config = {
                     settings = {
                         basedpyright = {
-                            analysis = { useLibraryCodeForTypes = false },
+                            analysis = {
+                                useLibraryCodeForTypes = false,
+                            },
+                        },
+                    },
+                },
+            }
+
+            vim.lsp.config.jsonls = {
+                config = {
+                    settings = {
+                        json = {
+                            schemas = require("schemastore").json.schemas(),
+                            validate = { enable = true },
                         },
                     },
                 },
@@ -71,6 +93,8 @@ return {
             vim.lsp.enable("html")
             vim.lsp.enable("tinymist")
             vim.lsp.enable("ocamllsp")
+            vim.lsp.enable("yamlls")
+            vim.lsp.enable("tablo")
         end,
     },
 }

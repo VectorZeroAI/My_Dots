@@ -1,7 +1,4 @@
--- git integration into neovim
-
 return {
-    -- Git gutter signs + hunk operations
     {
         "lewis6991/gitsigns.nvim",
         event = { "BufReadPre" },
