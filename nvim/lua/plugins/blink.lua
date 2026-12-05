@@ -8,7 +8,7 @@ local accept_and_add_str = function (str)
             if EnableCompletionSymbolPerFiletype[vim.bo.filetype][str] == true then
                 return cmp.accept({
                     callback = function ()
-                        vim.api.nvim_feedkeys(str, "n", false)
+                        vim.api.nvim_feedkeys(str, "i", false)
                     end
                 })
             else
@@ -30,6 +30,8 @@ local config = {
         ["::"] = { accept_and_add_str("::"), "fallback" },
 
         [":"] = { accept_and_add_str(":"), "fallback" },
+
+        ["("] = { accept_and_add_str("("), "fallback" },
 
         ["<Tab>"] = {
             "snippet_forward",
@@ -56,27 +58,19 @@ local config = {
                 score_offset = -20,
                 name = "Spell",
                 module = "blink-cmp-spell",
-                opts = {
-                    max_entries = 2
-                },
+                opts = { max_entries = 2 },
             },
             snippets = {
                 score_offset = -1,
-                opts = {
-                    max_entries = 3, -- TODO: Tweak
-                },
+                opts = { max_entries = 3 },
             },
             path = {
                 score_offset = -2,
-                opts = {
-                    max_entries = 3
-                }
+                opts = { max_entries = 3 }
             },
             lsp = {
                  score_offset = 0,
-                 opts = {
-                     max_entries = nil
-                 }
+                 opts = { max_entries = nil }
             }
         },
     },
