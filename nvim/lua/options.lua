@@ -42,5 +42,3 @@ vim.opt.foldlevel = 99
 vim.opt.foldenable = true
 
 vim.lsp.inlay_hint.enable(true)
-
-vim.opt.colorcolumn = "100"
