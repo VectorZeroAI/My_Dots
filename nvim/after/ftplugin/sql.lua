@@ -16,4 +16,4 @@ vim.lsp.sqls = {
 }
 
 -- vim.bo.makeprg = "cat % | psql " TODO: Add a way to configure test database
-vim.bo.colorcolumn = 60
+vim.opt_local.colorcolumn = 60

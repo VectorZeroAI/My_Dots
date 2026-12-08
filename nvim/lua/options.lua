@@ -40,5 +40,3 @@ vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 -- Start with folds open
 vim.opt.foldlevel = 99
 vim.opt.foldenable = true
-
-vim.lsp.inlay_hint.enable(true)

@@ -75,6 +75,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
         set('n', 'K', function ()
             vim.lsp.buf.hover()
         end, { desc = " hover do[k]s "})
+
+        set("n", "<leader>gh", function()
+            vim.lsp.inlay_hint.enable(
+                not vim.lsp.inlay_hint.is_enabled(),
+                { bufnr = 0 }
+            )
+        end, {desc="[g]lobal [h]ighlight toggle"})
     end
 })
 

@@ -1,10 +1,8 @@
 EnableCompletionSymbolPerFiletype["lua"] = {
-    ["."] = true,
-    [":"] = true
+    ["."] = false,
+    [":"] = false
 }
 
 vim.opt_local.makeprg = "so %"
 
-vim.lsp.inlay_hint.enable(false)
-
-vim.bo.colorcolumn = 100
+vim.opt_local.colorcolumn = 100
