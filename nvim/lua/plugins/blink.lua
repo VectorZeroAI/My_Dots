@@ -12,8 +12,10 @@ local accept_and_add_str = function (str)
                     end
                 })
             else
-                return "fallback"
+                return false
             end
+        else
+            return false
         end
     end
 end
