@@ -5,4 +5,4 @@ EnableCompletionSymbolPerFiletype["lua"] = {
 
 vim.opt_local.makeprg = "so %"
 
-vim.opt_local.colorcolumn = 100
+vim.opt_local.colorcolumn = "100"
