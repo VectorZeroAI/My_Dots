@@ -1,8 +1,8 @@
 -- python config
 
 EnableCompletionSymbolPerFiletype["python"] = {
-    ["."] = false,
-    ["("] = false, -- TODO: Find a way to stop the bullshit completions, else this doesnt work.
+    ["."] = true,
+    ["("] = true, -- TODO: Find a way to stop the bullshit completions, else this doesnt work.
 } -- my own per filetype completion setup
 
 
