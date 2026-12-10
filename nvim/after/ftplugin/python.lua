@@ -2,8 +2,8 @@
 
 EnableCompletionSymbolPerFiletype["python"] = {
     ["."] = true,
-    ["("] = true, -- TODO: Find a way to stop the bullshit completions, else this doesnt work.
-} -- my own per filetype completion setup
+    ["("] = false, -- TODO: Remove because this is already handled
+}
 
 
 -- Python auto format
@@ -21,4 +21,4 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 
 vim.opt_local.makeprg = "python3 %"
-vim.opt_local.colorcolumn = "80"
+vim.opt_local.colorcolumn = "100"
