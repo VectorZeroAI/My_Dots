@@ -42,6 +42,8 @@ set('n', '<leader>sw', function ()
     telescope.live_grep()
 end, { desc = " [s]earch for [w]ord across everything"})
 
+set('n', '<leader>sp', "<cmd>Telescope projects<CR>", { desc = " [s]earch for [w]ord across everything"})
+
 set('n', '<leader>/', '<cmd>Telescope current_buffer_fuzzy_find<cr>', { desc = 'Search buffer' })
 
 -------- LSP -----------
