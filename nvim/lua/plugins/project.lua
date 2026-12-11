@@ -17,16 +17,14 @@ local opts = {
 }
 
 local dependencies = { }
-if IsAndroid then
+if not IsAndroid then
     opts.hooks[0] = {
         callback = function(dir)
             -- TODO: Check if filetype is python, else ignore
             require("venv-selector").activate_from_path(dir.."/.venv/bin/python")
         end,
     }
-    dependencies[0] = {
-        "linux-cultist/venv-selector.nvim",
-    }
+    dependencies[0] = "linux-cultist/venv-selector.nvim"
 end
 
 return {
