@@ -26,16 +26,21 @@ if IsAndroid then
     }
     dependencies[0] = {
         "linux-cultist/venv-selector.nvim",
-        ft = "python",
-        opts = {},
     }
 end
 
 return {
-    "LintaoAmons/cd-project.nvim",
-    dependencies = dependencies,
-    init = function()
-        require("cd-project").setup(opts)
-    end,
+    {
+        "linux-cultist/venv-selector.nvim",
+        ft = "python",
+        opts = {},
+    },
+    {
+        "LintaoAmons/cd-project.nvim",
+        dependencies = dependencies,
+        init = function()
+            require("cd-project").setup(opts)
+        end,
+    }
 }
 
