@@ -8,6 +8,7 @@ EnableCompletionSymbolPerFiletype["python"] = {
 
 -- Python auto format
 vim.api.nvim_create_autocmd("BufWritePre", {
+    pattern = "python",
     callback = function (args)
         vim.lsp.buf.format({
             bufnr = args.buf,
