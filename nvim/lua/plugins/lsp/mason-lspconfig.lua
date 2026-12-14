@@ -2,12 +2,19 @@ return {
     "williamboman/mason-lspconfig.nvim",
     opts = {
         ensure_installed = {
-            "basedpyright",
             "jsonls",
             "gopls",
+            "gofmt",
             "html",
             "lua_ls",
-            "ruff"
+            "ruff",
+            "stylua",
+            "ty",
+            "tinymist",
+            "ocamllsp",
+            "yamlls",
+            "tablo",
+            -- "sqls"
         },
     },
 }
