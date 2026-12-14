@@ -10,7 +10,6 @@ return {
 		},
 		opts = {
 			ensure_installed = {
-				"jsonls",
 				"gopls",
 				"gofmt",
 				"luals",
@@ -18,6 +17,8 @@ return {
 				"ruff",
 				"ty",
 				"tinymist",
+				"html-lsp",
+				"json-lsp",
 				"yamlls",
 				"taplo",
 				-- "sqls"
