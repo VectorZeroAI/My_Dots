@@ -1,7 +1,9 @@
 return {
 	{
 		"mason-org/mason.nvim",
-		opts = {},
+		opts = {
+			PATH = "append",
+		},
 	},
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
@@ -10,18 +12,11 @@ return {
 		},
 		opts = {
 			ensure_installed = {
-				"gopls",
-				"gofmt",
-				"luals",
-				"stylua",
-				"ruff",
-				"ty",
-				"tinymist",
 				"html-lsp",
 				"json-lsp",
-				"yamlls",
+				"yaml-language-server",
 				"taplo",
-				-- "sqls"
+				-- "sqls" TODO: Figure out why high CPU usage
 			},
 		},
 	},
