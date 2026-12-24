@@ -13,7 +13,7 @@ selection=$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' \
 path="$WORK_DIR/$selection"
 
 if [[ -f "$path/.venv/bin/activate" ]]; then
-    exec kitty --directory "$path" bash -c 'source .venv/bin/activate; exec bash'
+    exec kitty --directory "$path" zsh -c 'source .venv/bin/activate; exec zsh'
 else
     exec kitty --directory "$path"
 fi
