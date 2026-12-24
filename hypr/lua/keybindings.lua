@@ -115,7 +115,13 @@ hl.bind("SUPER + SHIFT + h", hl.dsp.window.move({ direction = "right" }))
 hl.bind("SUPER + SHIFT + l", hl.dsp.window.move({ direction = "left" }))
 
 hl.bind("SUPER + SHIFT + Q", function()
-	hl.exec_cmd(os.getenv("HOME") .. ".config/hypr/lua/project_picker.sh")
+	local path = os.getenv("HOME") .. "/.config/hypr/lua/project_picker.sh"
+
+	hl.notification.create({
+		text = path,
+		timeout = 5000,
+	})
+	hl.exec_cmd(path)
 end)
 
 -- Switch to specific workspaces.
