@@ -117,10 +117,10 @@ hl.bind("SUPER + SHIFT + l", hl.dsp.window.move({ direction = "left" }))
 hl.bind("SUPER + SHIFT + Q", function()
 	local path = os.getenv("HOME") .. "/.config/hypr/lua/project_picker.sh"
 
-	hl.notification.create({
-		text = path,
-		timeout = 5000,
-	})
+	-- hl.notification.create({
+	-- 	text = path,
+	-- 	timeout = 5000,
+	-- })
 	hl.exec_cmd(path)
 end)
 
