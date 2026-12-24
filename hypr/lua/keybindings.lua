@@ -114,7 +114,9 @@ hl.bind("SUPER + h", hl.dsp.focus({ direction = "left" }))
 hl.bind("SUPER + SHIFT + h", hl.dsp.window.move({ direction = "right" }))
 hl.bind("SUPER + SHIFT + l", hl.dsp.window.move({ direction = "left" }))
 
-hl.bind("SUPER + SHIFT + Q", require("open_project"))
+hl.bind("SUPER + SHIFT + Q", function()
+	hl.exec_cmd(os.getenv("HOME") .. ".config/hypr/lua/project_picker.sh")
+end)
 
 -- Switch to specific workspaces.
 for i = 1, 9 do
