@@ -79,7 +79,7 @@ local function roll_wallpaper()
 
         local ws = hl.get_active_workspace()
 
-        if brightness > 0.4 then
+        if brightness > 0.2 then
             table.remove(Files, idx)
             goto continue
         end
@@ -88,6 +88,7 @@ local function roll_wallpaper()
         notify(file)
         break
 
+        ---@diagnostic disable-next-line: code-after-break
         ::continue::
     end
 end

@@ -16,6 +16,7 @@ hl.define_submap("window_manage", function()
 	hl.bind("l", hl.dsp.focus({ direction = "right" }))
 	hl.bind("h", hl.dsp.focus({ direction = "left" }))
 	hl.bind("f", hl.dsp.window.fullscreen({ "fullscreen", "toggle", 1 }))
+	hl.bind("v", hl.dsp.window.float({ action = "toggle", window = "activewindow" }))
 
 	hl.bind("q", hl.dsp.exec_cmd("kitty"))
 	hl.bind("c", hl.dsp.window.close())
@@ -98,13 +99,12 @@ end)
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + C", hl.dsp.window.close())
 hl.bind("SUPER + M", hl.dsp.exit())
-hl.bind("SUPER + V", hl.dsp.window.float({ action = "toggle", window = "activewindow" }))
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ "fullscreen", "toggle", 1 }))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind("SUPER + S", hl.dsp.exec_cmd("wl-kbptr"))
 hl.bind("SUPER + K", hl.dsp.exec_cmd("ydotool mousemove -w -- 0 1"), { repeating = true })
-hl.bind("SUPER + J", hl.dsp.exec_cmd("ydotool mousemove -w -- 0 -1"), { repeating = true })
+hl.bind("SUPER + J", hl.dsp.exec_cmd("ydotool mousemove -w -- 0 -1"), { repeating = true }) -- TODO: Actually do the actual mouse mode
 
 hl.bind("SUPER + b", hl.dsp.submap("window_manage"))
 
@@ -114,7 +114,7 @@ hl.bind("SUPER + h", hl.dsp.focus({ direction = "left" }))
 hl.bind("SUPER + SHIFT + h", hl.dsp.window.move({ direction = "right" }))
 hl.bind("SUPER + SHIFT + l", hl.dsp.window.move({ direction = "left" }))
 
-hl.bind("SUPER + b", hl.dsp.submap("window_manage"))
+hl.bind("SUPER + SHIFT + Q", require("open_project"))
 
 -- Switch to specific workspaces.
 for i = 1, 9 do
