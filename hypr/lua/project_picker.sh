@@ -35,11 +35,36 @@ selection=$(printf '%s\n' "${lines[@]}" | wofi -d -M fuzzy -p "Open Project: ") 
 [[ -z "$selection" ]] && exit 0
 
 path="${path_for[$selection]:-}"
+
+# New project: wofi -d returns whatever was typed, so a miss means "create new"
 if [[ -z "$path" ]]; then
-    printf 'error: no path mapped for %q\n' "$selection" >&2
-    exit 1
+    # Reject names that would escape WORK_DIR or be parsed as a git flag
+    if [[ "$selection" == */* || "$selection" == -* ]]; then
+        printf 'error: invalid project name: %q\n' "$selection" >&2
+        exit 1
+    fi
+
+    target="$WORK_DIR/$selection"
+    if [[ -e "$target" ]]; then
+        printf 'error: %q exists but is not in the picker list\n' "$target" >&2
+        exit 1
+    fi
+
+    # Free-text prompt: wofi -d with empty stdin shows just the input box
+    remote=$(wofi -d -p "Git remote for '$selection' (empty = blank project): " </dev/null) || exit 0
+
+    if [[ -n "$remote" ]]; then
+        if ! git clone "$remote" "$target"; then
+            printf 'error: git clone failed for %q\n' "$remote" >&2
+            exit 1
+        fi
+    else
+        mkdir -p "$target"
+    fi
+    path="$target"
 fi
 
+# (original tail unchanged from here)
 export SKIP_FASTFETCH=1
 
 if [[ -f "$path/.venv/bin/activate" ]]; then
