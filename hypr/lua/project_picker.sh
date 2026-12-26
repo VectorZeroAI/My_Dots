@@ -6,9 +6,9 @@ WORK_DIR="$HOME/work"
 # Extra locations you want in addition to WORK_DIR's subdirectories.
 # Use absolute paths.
 EXTRA_LOCATIONS=(
-    "$HOME/projects"
-    "$HOME/sandbox"
-    "/opt/work"
+    "$HOME/My_Dots/hypr"
+    "$HOME/My_Dots"
+    "$HOME/.config/nvim"
 )
 
 # --- Build the candidate list -------------------------------------------
@@ -35,6 +35,8 @@ else
     path="$WORK_DIR/$selection"        # bare name → relative to WORK_DIR
 fi
 
+# Skip fastfetch
+export SKIP_FASTFETCH=1
 # --- Launch -------------------------------------------------------------
 if [[ -f "$path/.venv/bin/activate" ]]; then
     exec kitty --directory "$path" zsh -c 'source .venv/bin/activate; exec zsh'

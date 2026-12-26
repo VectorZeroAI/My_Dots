@@ -135,7 +135,9 @@ else
     eval "$(ssh-add ~/.ssh/key)"
     eval "$(ssh-add ~/.ssh/gitlab)"
     clear
-    fastfetch
+    if [[ -z "${SKIP_FASTFETCH:-}" ]]; then
+        fastfetch
+    fi
 fi
 
 # Offer to launch Hyprland on TTY1, but only in a bare console
