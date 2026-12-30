@@ -14,6 +14,7 @@ EXTRA_LOCATIONS=(
     "My dots=$HOME/My_dots"
     "nvim config=$HOME/.config/nvim"
     "hypr config=$HOME/My_dots/hypr"
+    "tmux config=$HOME/My_dots/tmux"
 )
 
 declare -A path_for
