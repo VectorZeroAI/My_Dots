@@ -42,7 +42,7 @@ done
 #   line 1 = the query (whatever was typed)
 #   line 2 = the selected item, if any (empty otherwise)
 # This mirrors wofi -d: a hit selects the match; a miss uses the typed text.
-if ! picker_output=$(printf '%s\n' "${lines[@]}" | fzf --tmux --print-query -p "Open Project: "); then
+if ! picker_output=$(printf '%s\n' "${lines[@]}" | fzf --tmux --print-query --prompt "Open Project: "); then
     exit 0
 fi
 query=$(printf '%s\n' "$picker_output" | sed -n 1p)
@@ -75,7 +75,7 @@ if [[ -z "$path" ]]; then
     # the typed text comes back as line 1 of the output (no selection line).
     if ! remote_output=$(fzf --tmux --print-query \
         --header "Git remote for '$selection' (empty = blank project)" \
-        -p "Remote: " \
+        --prompt "Remote: " \
         </dev/null); then
         exit 0
     fi

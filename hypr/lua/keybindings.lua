@@ -3,6 +3,12 @@
 -------------------
 local fileManager = "thunar"
 
+local function start_my_term()
+	hl.dispatch(
+		hl.dsp.exec_cmd("kitty --hold -e tmux new-session -A -s script '~/.config/tmux/scripts/directory_picker.sh'")
+	)
+end
+
 -- The window management submap.
 hl.define_submap("window_manage", function()
 	hl.bind("k", hl.dsp.focus({ workspace = "+1" }))
@@ -18,7 +24,7 @@ hl.define_submap("window_manage", function()
 	hl.bind("f", hl.dsp.window.fullscreen({ "fullscreen", "toggle", 1 }))
 	hl.bind("v", hl.dsp.window.float({ action = "toggle", window = "activewindow" }))
 
-	hl.bind("q", hl.dsp.exec_cmd("kitty"))
+	hl.bind("q", start_my_term)
 	hl.bind("c", hl.dsp.window.close())
 	hl.bind("e", hl.dsp.exec_cmd(fileManager))
 	hl.bind("s", hl.dsp.exec_cmd("vivaldi"))
@@ -96,7 +102,7 @@ end)
 hl.bind("SUPER + plus", function()
 	adjust_scale(0.25)
 end)
-hl.bind("SUPER + Q", hl.dsp.exec_cmd("kitty"))
+hl.bind("SUPER + Q", start_my_term)
 hl.bind("SUPER + C", hl.dsp.window.close())
 hl.bind("SUPER + M", hl.dsp.exit())
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ "fullscreen", "toggle", 1 }))
@@ -115,13 +121,7 @@ hl.bind("SUPER + SHIFT + h", hl.dsp.window.move({ direction = "right" }))
 hl.bind("SUPER + SHIFT + l", hl.dsp.window.move({ direction = "left" }))
 
 hl.bind("SUPER + SHIFT + Q", function()
-	local path = os.getenv("HOME") .. "/.config/hypr/lua/project_picker.sh"
-
-	-- hl.notification.create({
-	-- 	text = path,
-	-- 	timeout = 5000,
-	-- })
-	hl.exec_cmd(path)
+	hl.exec_cmd("kitty")
 end)
 
 -- Switch to specific workspaces.
