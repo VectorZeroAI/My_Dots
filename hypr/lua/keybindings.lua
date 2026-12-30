@@ -5,7 +5,7 @@ local fileManager = "thunar"
 
 local function start_my_term()
 	hl.dispatch(
-		hl.dsp.exec_cmd("kitty --hold -e tmux new-session -A -s script '~/.config/tmux/scripts/directory_picker.sh'")
+		hl.dsp.exec_cmd("kitty --hold -e tmux new-session -A -s startup '~/.config/tmux/scripts/tmux-sessioniser'")
 	)
 end
 
