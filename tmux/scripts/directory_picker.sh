@@ -73,7 +73,7 @@ if [[ -z "$path" ]]; then
 
     # Free-text prompt: empty stdin + --print-query shows just the input field;
     # the typed text comes back as line 1 of the output (no selection line).
-    if ! remote_output=$(fzf --reverse --reverse --tmux --print-query \
+    if ! remote_output=$(fzf --reverse --tmux --print-query \
         --header "Git remote for '$selection' (empty = blank project)" \
         --prompt "Remote: " \
         </dev/null); then
@@ -94,9 +94,28 @@ fi
 
 export SKIP_FASTFETCH=1
 
+# Walk up from $1 looking for a .venv/bin/activate, stopping at $HOME or /.
+# Prints the activate path of the innermost (closest) venv, or nothing.
+find_venv_activate() {
+    local dir="$1"
+    while :; do
+        if [[ -f "$dir/.venv/bin/activate" ]]; then
+            printf '%s\n' "$dir/.venv/bin/activate"
+            return 0
+        fi
+        [[ "$dir" == "$HOME" || "$dir" == "/" ]] && return 1
+        dir="$(dirname -- "$dir")"
+    done
+}
+
+venv_activate="$(find_venv_activate "$path" || true)"
+
 # Open a new tmux window at the project directory
-if [[ -f "$path/.venv/bin/activate" ]]; then
-    tmux new-window -c "$path" "zsh -c 'source .venv/bin/activate; exec zsh'"
+if [[ -n "$venv_activate" ]]; then
+    # Pass the activate path through the environment so it survives intact
+    # even if it contains spaces or quotes.
+    tmux new-window -c "$path" -e "VENV_ACTIVATE=$venv_activate" \
+        "zsh -c 'source \"\$VENV_ACTIVATE\"; exec zsh'"
 else
     tmux new-window -c "$path"
 fi
