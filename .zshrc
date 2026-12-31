@@ -81,6 +81,27 @@ else
 
     source $ZSH/oh-my-zsh.sh
 
+    # --------- Custom terminal utility binds ---------------
+
+    # Helper: clear screen, run "$@", restore the prompt buffer + cursor
+    _run_keep() {
+        local saved_buf="$BUFFER" saved_cur="$CURSOR"
+        clear
+        "$@"
+        BUFFER="$saved_buf"
+        CURSOR="$saved_cur"
+        zle redisplay
+    }
+
+    _clear_keep() { _run_keep clear }
+    _ls_keep()    { _run_keep ls }
+
+    zle -N _clear_keep
+    zle -N _ls_keep
+
+    bindkey '^L'  _clear_keep   # Ctrl-l → clear, then retype command
+    bindkey '^[l' _ls_keep      # Alt-l  → ls,    then retype command
+
 
     # User configuration
 
