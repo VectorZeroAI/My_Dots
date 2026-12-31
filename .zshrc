@@ -83,25 +83,19 @@ else
 
     # --------- Custom terminal utility binds ---------------
 
-    # Helper: clear screen, run "$@", restore the prompt buffer + cursor
-    _run_keep() {
+    # NOTE : EXAMPLE:  printf '\033[32m%s\033[0m\n' "green text"
+
+    _ls_keep() {
         local saved_buf="$BUFFER" saved_cur="$CURSOR"
-        clear
-        "$@"
-        BUFFER="$saved_buf"
-        CURSOR="$saved_cur"
-        zle redisplay
+        printf '\033[32m%s\033[0m\n' "ls"
+        ls . --color=always
+        zle -I 
+        BUFFER="$BUFFER"
+        CURSOR="$CURSOR"
     }
-
-    _clear_keep() { _run_keep clear }
-    _ls_keep()    { _run_keep ls }
-
-    zle -N _clear_keep
     zle -N _ls_keep
 
-    bindkey '^L'  _clear_keep   # Ctrl-l → clear, then retype command
-    bindkey '^[l' _ls_keep      # Alt-l  → ls,    then retype command
-
+    bindkey -M emacs '^[l' _ls_keep
 
     # User configuration
 
